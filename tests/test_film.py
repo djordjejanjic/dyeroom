@@ -4,11 +4,12 @@ Run:  .venv/bin/python -m unittest discover -s tests
 """
 import json
 import unittest
+from types import SimpleNamespace
 
 import colour
 import numpy as np
 
-from dyeroom import film as film_model, process as reversal, spectra
+from dyeroom import film as film_model, pipeline, process as reversal, spectra
 
 
 class DataSheet(unittest.TestCase):
@@ -64,6 +65,20 @@ class Colour(unittest.TestCase):
         self.assertEqual((a, b), (3000, 3400))
         self.assertAlmostEqual(wa + wb, 1.0)
         self.assertAlmostEqual(wb, (1e6 / 3000 - 1e6 / 3200) / (1e6 / 3000 - 1e6 / 3400))
+
+    def test_a_filter_chosen_by_hand_applies_to_a_phone_photo(self):
+        """A JPEG or HEIC doesn't say what the light was: it is taken as daylight, the filter
+        chosen for the light is none, and one chosen by hand still tints the light."""
+        def light(**shoot):
+            cap = SimpleNamespace(scene_cct=None, flash=None, notes={})
+            return pipeline.taking_light(cap, pipeline.Shoot(**shoot)), cap.notes["filter"]
+        plain, name = light()
+        self.assertEqual(name, "none")
+        blue, name = light(filter="80A")
+        self.assertEqual(name, "80A")
+        blue_end = spectra.WL < 480
+        self.assertGreater(blue[blue_end].sum() / plain[blue_end].sum(), 1.2)
+        self.assertEqual(light(filter="80A", light="balanced")[1], "none")
 
     def test_reciprocity_follows_the_data_sheet(self):
         """The data sheet: nothing at 1/100 s; at 1/10 s +1/3 stop with CC05R."""

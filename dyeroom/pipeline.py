@@ -51,7 +51,9 @@ def taking_light(cap, shoot):
             name = spectra.pick_filter(cap.scene_cct)
     else:
         light = spectra.daylight(5500)  # the light the film is balanced for
-        name = "none"
+        # A JPEG or HEIC doesn't say what the light was: it is taken as daylight, and a filter
+        # chosen by hand still goes on the lens.
+        name = shoot.filter if shoot.light == "native" and shoot.filter != "auto" else "none"
     cap.notes["filter"] = name
     light = light * spectra.conversion_filter(spectra.FILTERS[name]) * spectra.lens_transmission()
     return spectra.normalise(light)  # metered through the lens: same luminance either way

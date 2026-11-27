@@ -7,7 +7,7 @@ const FILTER_NAMES = {
   "80A": "80A · blue, tungsten lamps", "80B": "80B · blue, photofloods", "80C": "80C · blue, warm lamps",
   "80D": "80D · light blue, early sun", "82C": "82C · pale blue, warm light", "82B": "82B · pale blue",
   "82A": "82A · faint blue, late sun", "81A": "81A · faint amber, cloud", "81B": "81B · light amber, shade",
-  "81C": "81C · amber, deep shade", "81EF": "81EF · strong amber, cold light", "85B": "85B · orange, strong warm cast",
+  "81C": "81C · amber, deep shade", "81EF": "81EF · strong amber, cold light",
 };
 const PHASE_TEXT = {
   scan: ["Reading the photograph", "The raw file, as the sensor recorded it"],
@@ -1818,7 +1818,8 @@ function presetChangesDevelopment(item, presetSettings) {
 
 function applyPreset(preset, everyFrame = false) {
   const s = preset.settings;
-  const take = (target) => PRESET_KEYS.forEach((k) => { if (k in s) target[k] = s[k]; });
+  const known = (k) => k !== "filter" || !options || options.filters.includes(s[k]);  // 85B is no longer offered
+  const take = (target) => PRESET_KEYS.forEach((k) => { if (k in s && known(k)) target[k] = s[k]; });
   take(settings);
   chosenPreset = preset.name;
   syncControls();

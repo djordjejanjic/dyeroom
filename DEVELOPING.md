@@ -47,6 +47,7 @@ Display P3 JPEG (`--display srgb` for sRGB), named `<photo>_sunday64.jpg`.
 | `--light balanced` | Pretend everything was lit by 5500 K daylight (neutral, no tungsten warmth) |
 | `--filter auto` (default) | With native light, the colour-conversion filter a photographer would pick: 80-series for tungsten, 82 for slightly warm light, 81 for cold shade, none within 20 mired of daylight or when the flash fired |
 | `--filter none` | No filter: tungsten turns deep amber, as on real slide film indoors |
+| `--filter 81B` | A filter of your own (80A-80D, 82A-82C, 81A-81EF). A JPEG or HEIC doesn't record the light, so it is taken as daylight: `auto` picks none there, and a filter you name still applies |
 | `--view lightbox` (default) | Slide on a 5000 K light table, seen through a loupe: the slide's own density, with its contrast as the eye sees it in a dim surround |
 | `--view projector` | Projected with a quartz-halogen lamp in a dark room: softer, warmer, more shadow detail |
 | `--first-developer 1.5` | Longer first development (push). The film gains little speed and loses black density, which is why its maker advised against pushing it |

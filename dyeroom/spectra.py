@@ -82,7 +82,7 @@ def conversion_filter(mired_shift):
 
 # Colour-conversion filters by their standard designations, as mired shifts.
 FILTERS = {"none": 0, "80A": -131, "80B": -112, "80C": -81, "80D": -56, "82C": -45, "82B": -32,
-           "82A": -21, "81A": +18, "81B": +27, "81C": +35, "81EF": +53, "85B": +131}
+           "82A": -21, "81A": +18, "81B": +27, "81C": +35, "81EF": +53}
 _DAYLIGHT_FILTERS = [name for name in FILTERS if name[:2] in ("80", "81", "82")]
 
 

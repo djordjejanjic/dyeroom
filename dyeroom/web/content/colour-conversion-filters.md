@@ -4,7 +4,7 @@ title: "80A, 81A, 85B: colour conversion filters explained"
 description: "What the classic colour conversion filters did for daylight film under tungsten and shade, how mireds work, and how they translate to a digital raw."
 h1: "Colour conversion filters: 80A, 81A, 85B"
 subline: "Why daylight film went amber under a lamp, and what the filters were for."
-updated: 2026-11-03
+updated: 2026-11-27
 author: Djordje Janjic
 breadcrumb: Home > Guides > Colour conversion filters
 image: /static/og/colour-conversion-filters.jpg
@@ -44,7 +44,7 @@ A short, practical list, as the app labels them.
 - **81C.** Amber, for deep shade.
 - **81EF.** Strong amber, for cold light.
 
-**85B.** An orange filter with a strong warm effect. It was made to let film balanced for tungsten lamps be used in daylight. On daylight film it is not a correction at all but a strong warm cast. Dyeroom has it as a manual choice for the effect, and never picks it by itself.
+**85B.** An orange filter with a strong warm effect. It was made to let film balanced for tungsten lamps be used in daylight. On daylight film it is not a correction at all but a strong orange cast, so Dyeroom doesn't offer it.
 
 A blue filter costs light, and an amber one costs less. In the film years that meant an exposure adjustment. In Dyeroom the light is metered through the filter, so the lost light does not make the slide darker.
 
@@ -58,6 +58,8 @@ In Sunday 64's Develop tab, *Light* has two choices.
 With *As it was*, *Filter* is by default set to be chosen for the light, in the way a photographer would choose it: a blue 80-series filter for tungsten, a pale blue 82 for light that is slightly warm, an amber 81 for cold shade. Close enough to daylight, it picks nothing, and it picks nothing when the camera's flash fired, because electronic flash is daylight-balanced like the film, so the subject comes out right and the room light around it goes warm, as it did on the real thing.
 
 Set *Filter* to *None* with *Light* on *As it was* and you get what you got on the real film in a tungsten-lit room: deep amber.
+
+A phone photo, a JPEG or HEIC, doesn't say what the light was, so Dyeroom takes it as daylight. The filter chosen for the light is then none, and a filter you choose yourself works as it would in daylight: a blue one cools the slide, an amber one warms it.
 
 [figure]
 /static/guides/interior-no-filter.jpg | A shelf with small figures in a room in warm indoor light, developed on Sunday 64 with no filter: a yellow cast. | No filter
