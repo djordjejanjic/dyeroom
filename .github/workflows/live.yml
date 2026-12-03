@@ -1,4 +1,4 @@
-# The public way in, as people use it: the install line from dyeroom.app, Dyeroom from PyPI,
+# The public way in, as people use it: the install line from the README, Dyeroom from PyPI,
 # then the lab develops the sample photograph and opens from its shortcut. Weekly, and by hand
 # after a release or a deploy.
 name: Live install
@@ -22,10 +22,10 @@ jobs:
           python-version: "3.12"
       - name: Install (macOS, Linux)
         if: runner.os != 'Windows'
-        run: curl -LsSf https://dyeroom.app/install.sh | sh
+        run: curl -LsSf https://raw.githubusercontent.com/djordjejanjic/dyeroom/main/dyeroom/web/install.sh | sh
       - name: Install (Windows PowerShell)
         if: runner.os == 'Windows'
         shell: powershell
-        run: powershell -ExecutionPolicy ByPass -c "irm https://dyeroom.app/install.ps1 | iex"
+        run: powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/djordjejanjic/dyeroom/main/dyeroom/web/install.ps1 | iex"
       - name: The lab develops a photograph
         run: python tools/smoke_local.py samples/sample-olympus-e-p7.orf

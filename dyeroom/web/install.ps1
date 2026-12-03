@@ -1,5 +1,5 @@
 # Dyeroom for Windows. In PowerShell:
-#   powershell -ExecutionPolicy ByPass -c "irm https://dyeroom.app/install.ps1 | iex"
+#   powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/djordjejanjic/dyeroom/main/dyeroom/web/install.ps1 | iex"
 #
 # Installs uv (Astral's Python installer, which brings its own Python) if it is not there, then
 # Dyeroom from PyPI with uv, and adds Dyeroom to the Start menu. Run it again to update. Nothing

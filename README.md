@@ -2,8 +2,8 @@
 
 <p align="justify">
 I built Dyeroom for my own photographs, and it grew into a big project: a film model checked
-against its makers' data sheets, a darkroom that runs in the browser and on your own computer,
-and the server behind dyeroom.app. I decided to share all of it with everyone, free and open.
+against its makers' data sheets, a darkroom that runs in the browser on your own computer, and a
+server for running it on the web. I decided to share all of it with everyone, free and open.
 If it is worth something to you, a coffee keeps it public and keeps new versions coming.
 </p>
 <p align="center">
@@ -30,23 +30,18 @@ The films are built from their makers' published measurements and checked agains
 is measured, what is fitted and what is assumed is written down in
 [DEVELOPING.md](DEVELOPING.md).
 
-## Try it
-
-**[dyeroom.app](https://dyeroom.app)**: in the browser, nothing to install, free. Your
-photographs are deleted when you leave.
-
 ## Run it on your computer
 
 On macOS or Linux, in a terminal:
 
 ```sh
-curl -LsSf https://dyeroom.app/install.sh | sh
+curl -LsSf https://raw.githubusercontent.com/djordjejanjic/dyeroom/main/dyeroom/web/install.sh | sh
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://dyeroom.app/install.ps1 | iex"
+powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/djordjejanjic/dyeroom/main/dyeroom/web/install.ps1 | iex"
 ```
 
 It installs [uv](https://docs.astral.sh/uv/), which brings its own Python, then Dyeroom, and

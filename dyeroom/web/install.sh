@@ -1,5 +1,5 @@
 #!/bin/sh
-# Dyeroom for macOS and Linux:   curl -LsSf https://dyeroom.app/install.sh | sh
+# Dyeroom for macOS and Linux:   curl -LsSf https://raw.githubusercontent.com/djordjejanjic/dyeroom/main/dyeroom/web/install.sh | sh
 #
 # Installs uv (Astral's Python installer, which brings its own Python) if it is not there,
 # then Dyeroom from PyPI with uv, and adds an icon: Dyeroom.app in ~/Applications on macOS, an
@@ -12,7 +12,7 @@ say() { printf '%s\n' "$*"; }
 case "$(uname -s)" in
   Darwin|Linux) ;;
   *) say "This installer is for macOS and Linux. On Windows, in PowerShell:"
-     say '  powershell -ExecutionPolicy ByPass -c "irm https://dyeroom.app/install.ps1 | iex"'; exit 1 ;;
+     say '  powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/djordjejanjic/dyeroom/main/dyeroom/web/install.ps1 | iex"'; exit 1 ;;
 esac
 
 if ! command -v uv >/dev/null 2>&1; then
