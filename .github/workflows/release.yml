@@ -1,4 +1,4 @@
-# A tag vX.Y.Z publishes that version to PyPI, where the installer (dyeroom.app/install.sh) and
+# A tag vX.Y.Z publishes that version to PyPI, where the installers (dyeroom/web/install.sh, .ps1) and
 # `uv tool upgrade dyeroom` find it. PyPI trusts this workflow directly (trusted publishing):
 # no token is stored anywhere.
 name: Release

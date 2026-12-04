@@ -66,9 +66,9 @@ two caches (about 10 s). `tools/cost.py` measures this on any machine.
 ## On your own computer (`local.py`)
 
 `dyeroom` with no photographs starts the web app on this computer and opens it; installed with
-`curl -LsSf https://dyeroom.app/install.sh | sh` on macOS and Linux, or on Windows
-`powershell -ExecutionPolicy ByPass -c "irm https://dyeroom.app/install.ps1 | iex"` (served from
-`dyeroom/web/install.sh` and `install.ps1`), which install uv if needed, then
+`curl -LsSf https://raw.githubusercontent.com/djordjejanjic/dyeroom/main/dyeroom/web/install.sh | sh` on macOS and Linux, or on Windows
+`powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/djordjejanjic/dyeroom/main/dyeroom/web/install.ps1 | iex"` (the files
+`dyeroom/web/install.sh` and `install.ps1` in this repository), which install uv if needed, then
 `uv tool install --python 3.12 dyeroom` (on Windows on Arm, Python for Intel: pi-heif has no Arm
 build there), and run `dyeroom shortcut`. CI (`install` in `.github/workflows/tests.yml`) runs
 the installer on all three, develops the sample through the lab and opens it from its shortcut

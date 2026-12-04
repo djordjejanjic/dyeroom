@@ -1,6 +1,6 @@
 [project]
 name = "dyeroom"
-version = "0.6.2"
+version = "0.6.3"
 description = "Dyeroom: digital photographs developed through a physically simulated colour slide film and reversal process"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
@@ -16,7 +16,7 @@ colourise = []
 test = ["httpx"]
 
 [project.urls]
-Homepage = "https://dyeroom.app"
+Homepage = "https://github.com/djordjejanjic/dyeroom"
 Source = "https://github.com/djordjejanjic/dyeroom"
 
 [project.scripts]
